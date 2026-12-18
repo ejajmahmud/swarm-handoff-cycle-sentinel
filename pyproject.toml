@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarm-handoff-cycle-sentinel"
+version = "0.1.0"
+description = "Detects circular task-delegation cycles, mutually blocked wait graphs, ping-pong A<->B handoffs, and hop-count storms in agent swarms"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+swarm-handoff-cycle-sentinel = "swarm_handoff_cycle_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["swarm_handoff_cycle_sentinel*"]
